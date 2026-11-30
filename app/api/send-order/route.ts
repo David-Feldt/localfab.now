@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+// The site is a demo now: orders are no longer accepted.
+const ORDERS_ENABLED = false;
+
 export async function POST(request: NextRequest) {
+  if (!ORDERS_ENABLED) {
+    return NextResponse.json({ error: 'Orders are disabled: this site is a demo.' }, { status: 410 });
+  }
   try {
     const formData = await request.formData();
     

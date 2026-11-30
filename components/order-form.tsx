@@ -97,12 +97,14 @@ interface OrderFormProps {
   enableDelivery?: boolean;
   recipientEmail?: string;
   locationName?: string;
+  demo?: boolean;
 }
 
 export function OrderForm({ 
   enableDelivery = true, 
   recipientEmail = 'david@3e8robotics.com',
-  locationName = 'Local Toronto 3D print'
+  locationName = 'Local Toronto 3D print',
+  demo = false,
 }: OrderFormProps = {}) {
   const [file, setFile] = useState<File | null>(null);
   const [dragOver, setDragOver] = useState(false);
@@ -253,6 +255,7 @@ export function OrderForm({
 
   function handleDrop(e: DragEvent) {
     e.preventDefault();
+    if (demo) return;
     setDragOver(false);
     const dropped = e.dataTransfer.files[0];
     if (dropped) setFile(dropped);
@@ -389,10 +392,12 @@ export function OrderForm({
               {locationName}
             </p>
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-2 text-balance">
-              Submit a print
+              {demo ? 'Get a print estimate' : 'Submit a print'}
             </h1>
             <p className="text-muted-foreground text-sm leading-relaxed mb-2">
-              Upload your model, pick your options, get a quote and request a payment link.
+              {demo
+                ? 'Upload a model to preview it in 3D and get an instant estimate of filament, print time and price.'
+                : 'Upload your model, pick your options, get a quote and request a payment link.'}
             </p>
             <p className="text-xs text-muted-foreground">
               Build plate: 400×400×400 mm
@@ -768,6 +773,7 @@ export function OrderForm({
           </div>
 
           {/* Contact Details */}
+          {!demo && (
           <div>
             <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground block mb-4">
               03 — Your Details
@@ -821,6 +827,8 @@ export function OrderForm({
             </div>
           </div>
 
+          )}
+
           {/* Price Breakdown */}
           {estimate && !calculating && (
             <div className="border-t border-border pt-6">
@@ -843,6 +851,11 @@ export function OrderForm({
             </div>
           )}
 
+          {demo ? (
+            <p className="rounded-md border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
+              This is a demo. Orders aren't being accepted, so nothing is sent or charged.
+            </p>
+          ) : (
           <Button
             type="submit"
             size="lg"
@@ -851,6 +864,7 @@ export function OrderForm({
           >
             {submitting ? 'Submitting...' : 'Submit Print Order'}
           </Button>
+          )}
         </form>
       </div>
     </div>

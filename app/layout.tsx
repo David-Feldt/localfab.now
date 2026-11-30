@@ -12,20 +12,20 @@ const _spaceMono = Space_Mono({
 })
 
 export const metadata: Metadata = {
-  title: '3D Print Service — Toronto & San Francisco',
+  title: 'localfab.now — 3D Print Estimator Demo',
   description:
-    'Professional 3D printing service. Upload your STL, OBJ, or 3MF file, pick your options, and get an instant quote. Available in Toronto and San Francisco.',
-  keywords: ['3D printing', '3D print service', 'Toronto', 'San Francisco', 'STL', 'OBJ', '3MF', 'FDM printing'],
+    'Demo: upload an STL, OBJ, or 3MF file, preview it in 3D, and get an instant print estimate.',
+  keywords: ['3D printing', 'print estimate', 'STL', 'OBJ', '3MF', 'FDM printing'],
   authors: [{ name: '3E8 Robotics' }],
   openGraph: {
-    title: '3D Print Service — Toronto & San Francisco',
-    description: 'Professional 3D printing service. Upload your model and get an instant quote.',
+    title: 'localfab.now — 3D Print Estimator Demo',
+    description: 'Demo: upload a 3D model and get an instant print estimate.',
     type: 'website',
   },
   twitter: {
     card: 'summary',
-    title: '3D Print Service — Toronto & San Francisco',
-    description: 'Professional 3D printing service. Upload your model and get an instant quote.',
+    title: 'localfab.now — 3D Print Estimator Demo',
+    description: 'Demo: upload a 3D model and get an instant print estimate.',
   },
   icons: {
     icon: '/icon.svg',
