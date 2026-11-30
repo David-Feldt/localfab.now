@@ -47,6 +47,20 @@ const PRINT_SPEEDS = {
 };
 
 /**
+ * Detect binary vs ASCII STL. A binary STL is exactly 84 + 50 * triangleCount
+ * bytes; this is reliable even when the 80-byte header starts with "solid".
+ */
+export function isBinarySTL(data: Uint8Array): boolean {
+  if (data.length < 84) return false;
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  const numTriangles = view.getUint32(80, true);
+  if (84 + numTriangles * 50 === data.length) return true;
+  // Not a size match: treat as ASCII only if it looks like text starting with "solid"
+  const head = new TextDecoder().decode(data.subarray(0, Math.min(512, data.length)));
+  return !(head.trimStart().toLowerCase().startsWith('solid') && head.includes('facet'));
+}
+
+/**
  * Parse STL file and calculate volume
  * STL format: Binary or ASCII
  */
@@ -55,8 +69,7 @@ export async function calculateSTLVolume(file: File): Promise<number> {
   const uint8Array = new Uint8Array(arrayBuffer);
   
   // Check if binary STL (starts with non-printable characters after header)
-  const isBinary = uint8Array[80] !== undefined && 
-                   (uint8Array[80] < 32 || uint8Array[80] > 126);
+  const isBinary = isBinarySTL(uint8Array);
   
   if (isBinary) {
     return parseBinarySTL(uint8Array);

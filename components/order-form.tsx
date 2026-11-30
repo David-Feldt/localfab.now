@@ -315,8 +315,15 @@ export function OrderForm({
         formData.append('modelImage', screenshotFile);
       }
 
-      // Add the original file
-      formData.append('modelFile', file);
+      // Vercel rejects request bodies over 4.5 MB, so only attach the model
+      // when it fits; otherwise the email says to request the file directly.
+      const MAX_ATTACH_BYTES = 4 * 1024 * 1024;
+      const screenshotBytes = (formData.get('modelImage') as File | null)?.size ?? 0;
+      if (file.size + screenshotBytes <= MAX_ATTACH_BYTES) {
+        formData.append('modelFile', file);
+      } else {
+        formData.append('fileOmitted', 'true');
+      }
 
       // Send to API
       const response = await fetch('/api/send-order', {

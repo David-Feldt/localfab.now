@@ -29,6 +29,7 @@ export async function POST(request: NextRequest) {
 
     const modelImage = formData.get('modelImage') as File | null;
     const modelFile = formData.get('modelFile') as File | null;
+    const fileOmitted = formData.get('fileOmitted') === 'true';
 
     // Convert image to base64 for email
     let imageBase64 = '';
@@ -95,6 +96,7 @@ export async function POST(request: NextRequest) {
               <table>
                 <tr><td class="label">File Name:</td><td>${escapeHtml(orderData.fileName)}</td></tr>
                 <tr><td class="label">File Size:</td><td>${escapeHtml(orderData.fileSize)}</td></tr>
+                ${fileOmitted ? '<tr><td class="label">Attachment:</td><td><strong>Too large to attach. Reply to the customer to get the file.</strong></td></tr>' : ''}
               </table>
             </div>
 

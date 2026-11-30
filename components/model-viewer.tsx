@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, PerspectiveCamera } from "@react-three/drei";
 import * as THREE from "three";
 import JSZip from "jszip";
+import { isBinarySTL } from "@/lib/3d-utils";
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from "three-mesh-bvh";
 
 // Build plate dimensions (mm) - 400x400x400 cube
@@ -59,8 +60,7 @@ function STLLoader({ file, onLoad }: { file: File; onLoad: (geometry: THREE.Buff
         const uint8Array = new Uint8Array(arrayBuffer);
         
         // Check if binary STL (first 80 bytes are header, byte 80 is triangle count)
-        const isBinary = uint8Array.length > 84 && 
-                         (uint8Array[80] < 32 || uint8Array[80] > 126);
+        const isBinary = isBinarySTL(uint8Array);
         
         if (isBinary) {
           // Binary STL
